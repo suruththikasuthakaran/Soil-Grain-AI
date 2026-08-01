@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; background: #0F172A; }
+  body { margin: 0; min-width: 320px; min-height: 100vh; background: #0F172A; color: #CBD5E1; font-weight: 400; }
+  * { box-sizing: border-box; }
+  button, input, textarea, select { font: inherit; }
+  h1, h2, h3 { font-weight: 700; color: #F8FAFC; }
+  ::selection { background: rgba(14,165,233,.35); color: #F8FAFC; }
+  :focus-visible { outline: 2px solid #0EA5E9; outline-offset: 3px; }
+}
+
+@layer components {
+  .app-shell { background: #0F172A; }
+  .glass-panel { border: 1px solid #334155; background: #1E293B; box-shadow: 0 1px 2px rgba(15,23,42,.24), 0 8px 20px rgba(15,23,42,.16); }
+  .surface-card { border: 1px solid #334155; background: #111827; box-shadow: 0 1px 2px rgba(15,23,42,.20); }
+  .section-kicker { color: #38BDF8; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .primary-action { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid #0284C7; border-radius: 12px; background: #0EA5E9; padding: .75rem 1rem; color: #F8FAFC; font-size: .875rem; font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,.22); transition: background .16s ease, border-color .16s ease, transform .16s ease; }
+  .primary-action:hover { background: #0284C7; border-color: #0284C7; }
+  .primary-action:active { transform: translateY(1px); background: #0369A1; }
+  .primary-action:disabled { cursor: not-allowed; opacity: .5; transform: none; }
+  .secondary-action { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid #334155; border-radius: 12px; background: #111827; padding: .72rem 1rem; color: #CBD5E1; font-size: .875rem; font-weight: 600; transition: background .16s ease, border-color .16s ease; }
+  .secondary-action:hover { border-color: #475569; background: #1E293B; color: #F8FAFC; }
+  .secondary-action:active { background: #334155; }
+  .field-control { width: 100%; border: 1px solid #334155; border-radius: 12px; background: #111827; padding: .75rem 1rem; color: #F8FAFC; transition: border-color .16s ease, box-shadow .16s ease; }
+  .field-control::placeholder { color: #94a3b8; }
+  .field-control:focus { border-color: #0EA5E9; box-shadow: 0 0 0 3px rgba(14,165,233,.16); outline: none; }
+  .icon-action { display: grid; place-items: center; border: 1px solid #334155; border-radius: 10px; background: #111827; transition: background .16s ease, border-color .16s ease; }
+  .icon-action:hover { border-color: #475569; background: #1E293B; color: #38BDF8; }
+  .glass-panel, .surface-card, .primary-action, .secondary-action, .field-control { border-radius: 12px; }
+
+  /* Existing utility-based views inherit this colour system without changing JSX. */
+  .app-shell [class*="bg-slate-950"], .app-shell [class*="bg-slate-900"] { background-color: #111827 !important; }
+  .app-shell [class*="bg-slate-800"] { background-color: #1E293B !important; }
+  .app-shell [class*="bg-white/"] { background-color: #1E293B !important; }
+  .app-shell [class*="border-white"] { border-color: #334155 !important; }
+  .app-shell [class*="divide-white"] { border-color: #334155 !important; }
+  .app-shell [class*="text-white"], .app-shell [class*="text-slate-100"], .app-shell [class*="text-slate-200"] { color: #F8FAFC !important; }
+  .app-shell [class*="text-slate-300"] { color: #CBD5E1 !important; }
+  .app-shell [class*="text-slate-400"], .app-shell [class*="text-slate-500"] { color: #94A3B8 !important; }
+  .app-shell [class*="text-cyan-"], .app-shell [class*="text-teal-"] { color: #38BDF8 !important; }
+  .app-shell [class*="bg-cyan-300"] { background-color: #0EA5E9 !important; color: #F8FAFC !important; }
+  .app-shell [class*="bg-cyan-300/"] { background-color: rgba(14,165,233,.12) !important; }
+  .app-shell [class*="border-cyan"], .app-shell [class*="border-teal"] { border-color: rgba(14,165,233,.45) !important; }
+  .app-shell [class*="hover:bg-cyan"], .app-shell [class*="hover:bg-teal"]:hover { background-color: rgba(14,165,233,.12) !important; }
+  .app-shell table thead { position: sticky; top: 0; z-index: 1; background: #1E293B !important; }
+  .app-shell table tbody tr:nth-child(even) { background: rgba(51,65,85,.20); }
+  .app-shell table tbody tr:hover { background: rgba(14,165,233,.08) !important; }
+  .app-shell input, .app-shell textarea { color: #F8FAFC; }
+  .app-shell [role="dialog"] { background: rgba(15,23,42,.76) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) { html, html:focus-within { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

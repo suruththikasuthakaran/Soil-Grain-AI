@@ -1,0 +1,30 @@
+# Python and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+venv/
+.venv/
+
+# Dataset
+dataset/
+
+# Database
+instance/
+
+# Uploaded images
+uploads/
+
+# Notebook checkpoints and editor settings
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Generated experiment artifacts and local models
+outputs/
+*.keras
+*.h5
+
+# Local operating-system files
+.DS_Store
+Thumbs.db
