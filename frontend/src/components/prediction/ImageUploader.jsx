@@ -79,10 +79,10 @@ function ImageUploader({ isPredicting = false, onCancel, onImageChange, onSubmit
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="section-kicker">Step 1 of 1</p>
-          <h2 id="upload-heading" className="mt-2 text-2xl font-bold tracking-tight text-white">Upload a soil image</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Choose one clear, well-lit photograph of the soil surface to prepare it for analysis.</p>
+          <h2 id="upload-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Upload a soil image</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Choose one clear, well-lit photograph of the soil surface to prepare it for analysis.</p>
         </div>
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-xs font-semibold text-cyan-100">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700">
           <HiInformationCircle className="size-4" aria-hidden="true" />
           Image only
         </span>
@@ -105,15 +105,15 @@ function ImageUploader({ isPredicting = false, onCancel, onImageChange, onSubmit
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="mt-7 overflow-hidden rounded-2xl border border-teal-300/20 bg-slate-950/45 shadow-inner"
+            className="mt-7 overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm"
           >
             <div className="grid sm:grid-cols-[minmax(11rem,15rem)_1fr]">
-              <div className="aspect-[4/3] overflow-hidden bg-slate-800">
+              <div className="aspect-[4/3] overflow-hidden bg-slate-100">
                 <img src={selectedImage.previewUrl} alt={`Selected soil image: ${selectedImage.file.name}`} className="size-full object-cover" />
               </div>
               <div className="flex flex-col justify-between gap-5 p-5">
                 <div>
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-200">
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-green-700">
                     <HiPhoto className="size-5" aria-hidden="true" />
                     Image selected
                   </span>
@@ -163,17 +163,17 @@ function ImageUploader({ isPredicting = false, onCancel, onImageChange, onSubmit
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
             aria-disabled={isPredicting}
-            className={`mt-7 flex min-h-72 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center outline-none transition duration-300 sm:min-h-80 ${
+            className={`group mt-7 flex min-h-72 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center outline-none transition duration-300 sm:min-h-80 ${
               isDragging
-                ? 'border-cyan-200 bg-cyan-300/10'
-                : 'border-slate-600/50 bg-slate-950/35 hover:border-teal-300/50 hover:bg-teal-300/[0.045] focus:border-cyan-200 focus:bg-cyan-300/[0.045]'
+                ? 'border-green-500 bg-green-50'
+                : 'border-green-200 bg-white hover:border-green-500 hover:bg-green-50/60 focus:border-green-500 focus:bg-green-50'
             }`}
           >
-            <span className="grid size-20 place-items-center rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.06] text-cyan-200">
+            <span className="grid size-20 place-items-center rounded-2xl border border-green-200 bg-gradient-to-br from-green-500 to-green-700 text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
               <HiArrowUpTray className="size-9" aria-hidden="true" />
             </span>
-            <h3 className="mt-6 text-xl font-semibold text-white">Drop your soil image here</h3>
-            <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">Or select one from your device. A clear overhead image with even lighting works best.</p>
+            <h3 className="mt-6 text-xl font-semibold text-slate-900">Drop your soil image here</h3>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">Or select one from your device. A clear overhead image with even lighting works best.</p>
             <button
               type="button"
               onClick={(event) => {

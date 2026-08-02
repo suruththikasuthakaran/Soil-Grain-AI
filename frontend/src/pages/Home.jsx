@@ -4,26 +4,33 @@ import {
   HiChartBarSquare,
   HiCheckCircle,
   HiCpuChip,
+  HiArrowDownTray,
   HiPhoto,
   HiSparkles,
 } from 'react-icons/hi2';
+import { FaLeaf } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 
 const features = [
   {
     icon: HiPhoto,
-    title: 'Image-led analysis',
-    description: 'Turn surface photographs into a structured view of soil particle-size distribution.',
+    title: 'Image Based',
+    description: 'Upload soil surface images.',
+  },
+  {
+    icon: HiCpuChip,
+    title: 'AI Models',
+    description: 'CNN, EfficientNetB0, Random Forest, KNN',
   },
   {
     icon: HiChartBarSquare,
-    title: 'Clear grain profiles',
-    description: 'Explore cumulative grain-size predictions in a format designed for practical interpretation.',
+    title: 'Prediction',
+    description: 'Predict cumulative grain-size distribution.',
   },
   {
-    icon: HiCheckCircle,
-    title: 'Consistent workflow',
-    description: 'Use one focused prediction flow from image selection through to an interpretable result.',
+    icon: HiArrowDownTray,
+    title: 'Export',
+    description: 'Download CSV and prediction reports.',
   },
 ];
 
@@ -42,23 +49,21 @@ const reveal = {
 function Home() {
   return (
     <div className="mx-auto max-w-7xl pb-4">
-      <section className="glass-panel relative isolate overflow-hidden rounded-3xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
-        <div className="absolute -right-32 -top-32 -z-10 size-96 rounded-full bg-cyan-400/10 blur-3xl" />
-        <div className="absolute -bottom-44 left-1/3 -z-10 size-96 rounded-full bg-blue-600/10 blur-3xl" />
+      <section className="relative isolate overflow-hidden rounded-3xl border border-slate-200 bg-white px-6 py-12 shadow-sm sm:px-10 sm:py-16 lg:grid lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:px-14 lg:py-20">
         <motion.div
           initial="hidden"
           animate="visible"
           variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-          className="max-w-3xl"
+          className="relative z-10 flex max-w-3xl flex-col justify-center"
         >
-          <motion.p variants={reveal} className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-xs font-semibold tracking-[0.16em] text-cyan-200">
-            <HiSparkles className="size-4" aria-hidden="true" />
+          <motion.p variants={reveal} className="inline-flex w-fit items-center gap-2 rounded-full border border-green-200 bg-green-100 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-green-800">
+            <FaLeaf className="size-4" aria-hidden="true" />
             IMAGE-BASED SOIL INTELLIGENCE
           </motion.p>
-          <motion.h1 variants={reveal} className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <motion.h1 variants={reveal} className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
             See the grain-size story in every soil image.
           </motion.h1>
-          <motion.p variants={reveal} className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+          <motion.p variants={reveal} className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
             Soil Grain AI applies deep-learning workflows to surface imagery, helping geotechnical teams explore predicted cumulative grain-size distributions with greater speed and clarity.
           </motion.p>
           <motion.div variants={reveal} className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -73,15 +78,18 @@ function Home() {
             </a>
           </motion.div>
         </motion.div>
+        {/* Replace this placeholder with a local soil photograph at frontend/src/assets/soil-hero.jpg when available. */}
+        <motion.div initial={{ opacity: 0, scale: .98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .45 }} className="hero-image-placeholder relative mt-10 min-h-[320px] overflow-hidden rounded-3xl border border-green-100 shadow-[0_18px_50px_rgba(20,83,45,.14)] lg:mt-0 lg:min-h-[520px]" aria-label="Soil photograph placeholder">
+          <div className="absolute inset-0 bg-gradient-to-br from-amber-200 via-stone-200 to-green-100" />
+          <div className="absolute inset-0 opacity-90 [background-image:radial-gradient(ellipse_at_22%_78%,rgba(68,37,17,.72)_0_3%,transparent_3.5%),radial-gradient(ellipse_at_42%_60%,rgba(92,52,24,.68)_0_4%,transparent_4.5%),radial-gradient(ellipse_at_76%_82%,rgba(65,38,19,.75)_0_4%,transparent_4.5%),radial-gradient(ellipse_at_62%_32%,rgba(107,64,31,.50)_0_5%,transparent_5.5%)]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/45 via-transparent to-white/10" />
+          <div className="absolute inset-0 grid place-items-center"><span className="grid size-20 place-items-center rounded-full border border-white/70 bg-white/85 text-green-600 shadow-sm"><FaLeaf className="size-9" aria-hidden="true" /></span></div>
+          <span className="absolute bottom-5 left-5 rounded-full border border-white/60 bg-white/85 px-3 py-1.5 text-xs font-semibold tracking-wide text-green-800">Soil image placeholder</span>
+        </motion.div>
       </section>
 
-      <section aria-labelledby="features-heading" className="py-16 sm:py-20">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">Purpose-built insight</p>
-          <h2 id="features-heading" className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">A focused path from image to insight.</h2>
-          <p className="mt-4 leading-7 text-slate-400">The interface is designed around the essential steps of visual soil assessment, with a clear route into the prediction experience.</p>
-        </motion.div>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <section aria-label="Core features" className="relative z-20 -mt-2 px-0 sm:-mt-6 sm:px-6 lg:-mt-10">
+        <div className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md md:grid-cols-2 lg:grid-cols-4">
           {features.map(({ icon: Icon, title, description }, index) => (
             <motion.article
               key={title}
@@ -90,13 +98,13 @@ function Home() {
               viewport={{ once: true, amount: 0.2 }}
               variants={reveal}
               transition={{ delay: index * 0.08 }}
-              className="surface-card rounded-2xl p-6 transition hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-cyan-300/[0.045]"
+              className="group border-b border-slate-200 p-6 transition-colors hover:bg-green-50/60 md:border-r lg:border-b-0"
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-cyan-300/10 text-cyan-200">
-                <Icon className="size-5" aria-hidden="true" />
+              <span className="grid size-12 place-items-center rounded-full bg-green-100 text-green-600">
+                <Icon className="size-6" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 text-lg font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-400">{description}</p>
+              <h3 className="mt-4 text-base font-semibold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
             </motion.article>
           ))}
         </div>
